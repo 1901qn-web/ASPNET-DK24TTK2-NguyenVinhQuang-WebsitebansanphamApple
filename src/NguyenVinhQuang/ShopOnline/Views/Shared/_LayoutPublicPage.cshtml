@@ -1,0 +1,309 @@
+﻿@using System.Web.Optimization
+@using ShopOnline.Models
+@{ Member user = (Member)Session["info"]; }
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Nguyễn Vinh Quang Apple Store</title>
+
+    <!--favicon-->
+    <link rel="shortcut icon" type="image/png" href="~/Content/img/icon/favicon.jpg" />
+    
+    <!-- Apple-like Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS Bundles -->
+    @Styles.Render("~/bundle/css")
+    
+    <style>
+        /* Apple-style Header Overrides */
+        :root {
+            --apple-nav-bg: rgba(255, 255, 255, 0.8);
+            --apple-text: #1d1d1f;
+            --apple-blue: #0066cc;
+            --apple-gray: #f5f5f7;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--apple-text);
+        }
+
+        /* Top Banner (Free Shipping) */
+        .header__top {
+            background-color: var(--apple-gray);
+            padding: 8px 0;
+            font-size: 12px;
+            border-bottom: 1px solid #e5e5ea;
+        }
+        .header__top p {
+            margin: 0;
+            color: #515154;
+            text-align: center;
+        }
+        .header__top__right {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        .header__top__links a {
+            color: var(--apple-blue);
+            font-weight: 500;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        /* Main Header */
+        .header {
+            background: var(--apple-nav-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+
+        /* Logo styling */
+        .header__logo h3 {
+            color: #1d1d1f !important;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+            text-transform: none;
+        }
+        .header__logo span {
+            color: var(--apple-blue) !important;
+        }
+
+        /* Navigation Menu */
+        .header__menu {
+            display: flex;
+            justify-content: center;
+        }
+        .header__menu ul {
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .header__menu ul li a {
+            color: rgba(0, 0, 0, 0.8);
+            font-size: 14px;
+            font-weight: 400;
+            text-decoration: none;
+            transition: color 0.3s;
+            text-transform: capitalize;
+        }
+        .header__menu ul li:hover a, 
+        .header__menu ul li.active a {
+            color: var(--apple-blue);
+        }
+
+        /* Dropdown reset */
+        .header__menu ul li .dropdown {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 10px;
+            display: none;
+            position: absolute;
+        }
+        .header__menu ul li:hover .dropdown {
+            display: block;
+        }
+
+        /* Footer Overrides */
+        .footer {
+            background-color: var(--apple-gray);
+            padding: 60px 0 30px;
+            border-top: 1px solid #d2d2d7;
+            color: #515154;
+        }
+        .footer h6 {
+            color: #1d1d1f;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .footer ul li a {
+            color: #515154;
+            font-size: 13px;
+            line-height: 2;
+            text-decoration: none;
+        }
+        .footer ul li a:hover {
+            color: var(--apple-blue);
+            text-decoration: underline;
+        }
+        .footer p { font-size: 13px; }
+    </style>
+
+    <!-- Chatbot script -->
+    <script>(function (w, d) { w.CollectId = "60827f2b34b8b76f099ef81c"; var h = d.head || d.getElementsByTagName("head")[0]; var s = d.createElement("script"); s.setAttribute("type", "text/javascript"); s.async = true; s.setAttribute("src", "https://collectcdn.com/launcher.js"); h.appendChild(s); })(window, document);</script>
+</head>
+
+<body>
+    <!-- Page Preloder -->
+    <div id="preloder">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header Section Begin -->
+    <header class="header">
+        <!-- Top banner: Shipping & Login -->
+        <div class="header__top">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 col-md-8 text-center text-md-left">
+                        <p>Giao hàng miễn phí, đảm bảo hoàn trả hoặc hoàn tiền trong 30 ngày.</p>
+                    </div>
+                    <div class="col-lg-4 col-md-4">
+                        <div class="header__top__right">
+                            @if (Session["info"] != null)
+                            {
+                                <div class="header__top__hover" style="position: relative; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                    <img class="avatar" src="@Url.Content(user.avatar)" style="width: 25px; height: 25px; border-radius: 50%;">
+                                    <span style="font-size: 12px; font-weight: 500;">@user.userName <i class="arrow_carrot-down"></i></span>
+                                    <ul style="position: absolute; top: 100%; right: 0; background: #fff; padding: 10px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); list-style: none; min-width: 150px; z-index: 10;">
+                                        <li><a href="@Url.Action("EditProfie", "Home", new { userName = user.userName })" style="color: #333; font-size: 13px; text-decoration: none; display: block; padding: 5px 0;">Cập nhật hồ sơ</a></li>
+                                        <li><a href="@Url.Action("ChangePassword", "Home", new { userName = user.userName })" style="color: #333; font-size: 13px; text-decoration: none; display: block; padding: 5px 0;">Đổi mật khẩu</a></li>
+                                        <li><a href="@Url.Action("MyOrder", "Home", new { userName = user.userName })" style="color: #333; font-size: 13px; text-decoration: none; display: block; padding: 5px 0;">Đơn hàng của tôi</a></li>
+                                        <li style="border-top: 1px solid #eee; margin-top: 5px; padding-top: 5px;">@Html.ActionLink("Đăng xuất", "logout", "User", null, new { @style = "color: red; font-size: 13px; text-decoration: none;" })</li>
+                                    </ul>
+                                </div> 
+                            }
+                            else
+                            {
+                                <div class="header__top__links">
+                                    <a href="~/User/Login">Sign in / Đăng nhập</a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <div class="container" style="margin-top: 15px;">
+            <div class="row align-items-center">
+                <div class="col-lg-3 col-md-3">
+                    <div class="header__logo">
+                        <a href="~/Home/Index" style="text-decoration: none;">
+                            <h3>Nguyễn Vinh Quang <span>Apple</span></h3>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <nav class="header__menu mobile-menu">
+                        <ul class="navlist">
+                            <li class="active"><a href="~/Home/Index">Trang chủ</a></li>
+                            <li><a href="~/Shop/ProductList">Cửa hàng</a></li>
+                            <li><a href="~/Article/ArticleList">Tin tức</a></li>
+                            <li><a href="~/Home/About">Giới thiệu</a></li>
+                            <li><a href="~/Home/Contact">Hỗ trợ</a></li>
+                            <li><a href="#">Danh mục +</a>
+                                <ul class="dropdown">
+                                    @Html.Action("Categories", "Shop")
+                                </ul>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- CART INJECTION -->
+                @Html.Action("Navbar", "Cart")
+
+            </div>
+            <div class="canvas__open"><i class="fa fa-bars"></i></div>
+        </div>
+    </header>
+    <!-- Header Section End -->
+
+    <!-- RENDER BODY (Nội dung từng trang sẽ hiển thị ở đây) -->
+    @RenderBody()
+
+    <!-- Footer Section Begin -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="footer__about">
+                        <h6 style="color: #1d1d1f; font-weight: 700; margin-bottom: 15px;">NVQ Apple Store</h6>
+                        <p>Mang đến trải nghiệm sản phẩm Apple chính hãng, chất lượng cao với dịch vụ hậu mãi tốt nhất.</p>
+                        <a href="#"><img src="~/Content/img/payment.png" alt="Payment Methods" style="opacity: 0.7;"></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 offset-lg-1 col-md-3 col-sm-6">
+                    <div class="footer__widget">
+                        <h6>Sản phẩm</h6>
+                        <ul>
+                            <li><a href="#">Mac</a></li>
+                            <li><a href="#">iPad</a></li>
+                            <li><a href="#">iPhone</a></li>
+                            <li><a href="#">Watch</a></li>
+                            <li><a href="#">AirPods</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-sm-6">
+                    <div class="footer__widget">
+                        <h6>Hỗ trợ</h6>
+                        <ul>
+                            <li><a href="#">Trung tâm trợ giúp</a></li>
+                            <li><a href="#">Kiểm tra bảo hành</a></li>
+                            <li><a href="#">Chính sách đổi trả</a></li>
+                            <li><a href="#">Giao hàng & Thanh toán</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 offset-lg-1 col-md-6 col-sm-6">
+                    <div class="footer__widget">
+                        <h6>Đăng ký nhận tin</h6>
+                        <p>Nhận thông tin mới nhất về sản phẩm và các chương trình ưu đãi.</p>
+                        <div class="footer__newslatter">
+                            <form action="#" style="display: flex; gap: 10px; margin-top: 15px;">
+                                <input type="text" placeholder="Email của bạn..." style="width: 100%; padding: 10px 15px; border: 1px solid #d2d2d7; border-radius: 8px; outline: none; font-size: 14px;">
+                                <button type="submit" style="background: #0066cc; color: #fff; border: none; padding: 0 20px; border-radius: 8px; cursor: pointer;">Gửi</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Section End -->
+
+    <!-- Search Begin -->
+    <div class="search-model">
+        <div class="h-100 d-flex align-items-center justify-content-center">
+            <div class="search-close-switch">+</div>
+            <form class="search-model-form">
+                <input type="text" id="search-input" placeholder="Tìm kiếm sản phẩm Apple...">
+            </form>
+        </div>
+    </div>
+    <!-- Search End -->
+
+    <!-- Js Plugins -->
+    @Scripts.Render("~/bundle/js")
+    
+    <script>
+        // Session timeout handling
+        var sessionTimeoutWarning = @Session.Timeout - 1;
+        var sTimeout = parseInt(sessionTimeoutWarning) * 60 * 1000;
+        setTimeout('SessionEnd()', sTimeout);
+
+        function SessionEnd() {
+            window.location = "/User/logout";
+        }
+    </script>
+</body>
+
+</html>

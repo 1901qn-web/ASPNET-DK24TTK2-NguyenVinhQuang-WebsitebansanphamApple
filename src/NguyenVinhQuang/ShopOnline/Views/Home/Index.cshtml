@@ -1,0 +1,270 @@
+﻿@{
+    ViewBag.Title = "Apple Store - Trải nghiệm mua sắm cao cấp";
+    Layout = "~/Views/Shared/_LayoutPublicPage.cshtml";
+}
+
+<!--
+    APPLE LIGHT THEME UI - FULL REWRITE
+    - Fixes background mismatch with white headers
+    - Solves the "white box" issue on product images
+    - Optimizes for ASP.NET MVC injection
+-->
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        /* Apple Light Theme Palette */
+        --apple-bg: #fbfbfd;
+        --apple-card: #ffffff;
+        --apple-text-primary: #1d1d1f;
+        --apple-text-secondary: #86868b;
+        --apple-blue: #0066cc;
+        --apple-blue-hover: #0077ed;
+        --border-color: rgba(0, 0, 0, 0.1);
+        --border-radius-lg: 28px;
+        --border-radius-md: 18px;
+        --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Global */
+    body {
+        background-color: var(--apple-bg);
+        color: var(--apple-text-primary);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* Buttons */
+    .btn-apple-primary {
+        background-color: var(--apple-blue);
+        color: white !important;
+        padding: 12px 26px;
+        border-radius: 980px;
+        font-size: 17px;
+        font-weight: 400;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.3s;
+        border: none;
+    }
+    .btn-apple-primary:hover {
+        background-color: var(--apple-blue-hover);
+        transform: scale(1.02);
+    }
+
+    .link-apple {
+        color: var(--apple-blue);
+        text-decoration: none;
+        font-size: 19px;
+        transition: 0.3s;
+    }
+    .link-apple:hover { text-decoration: underline; }
+    .link-apple::after { content: " ›"; font-size: 1.2em; }
+
+    /* Category Nav */
+    .category-nav {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+        padding: 15px 0;
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    .category-list {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        overflow-x: auto;
+    }
+    .category-link {
+        text-align: center;
+        color: var(--apple-text-primary);
+        text-decoration: none;
+        font-size: 12px;
+        opacity: 0.8;
+        transition: 0.3s;
+    }
+    .category-link:hover { opacity: 1; color: var(--apple-blue); }
+    .category-link i { display: block; font-size: 24px; margin-bottom: 5px; font-style: normal; }
+
+    /* Hero Section */
+    .hero-container {
+        padding: 80px 20px 0;
+        text-align: center;
+        background-color: var(--apple-bg);
+        overflow: hidden;
+    }
+    .hero-container h1 { font-size: clamp(40px, 8vw, 56px); margin-bottom: 10px; font-weight: 600; }
+    .hero-container p { font-size: 24px; color: var(--apple-text-secondary); margin-bottom: 30px; }
+    .hero-image {
+        max-width: 1000px;
+        width: 100%;
+        margin-top: 40px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Bento Grid */
+    .bento-section { padding: 40px 20px; max-width: 1200px; margin: 0 auto; }
+    .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    @@media (max-width: 768px) { .bento-grid { grid-template-columns: 1fr; } }
+
+    .bento-item {
+        background-color: var(--apple-card);
+        border-radius: var(--border-radius-lg);
+        height: 500px;
+        padding: 40px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-shadow: var(--card-shadow);
+        transition: 0.5s;
+        border: 1px solid rgba(0,0,0,0.02);
+    }
+    .bento-item:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    .bento-item h2 { font-size: 32px; margin-bottom: 10px; }
+    .bento-item p { color: var(--apple-text-secondary); font-size: 18px; margin-bottom: 20px; }
+    
+    .bento-dark { background-color: #000; color: white; }
+    .bento-dark h2 { color: white; }
+    .bento-dark p { color: #a1a1a6; }
+
+    /* Product Section (Fixes your screenshots) */
+    .product-wrapper { padding: 80px 5%; background: #fff; }
+    .section-title { text-align: center; margin-bottom: 50px; font-size: 40px; }
+
+    .product-wrapper .product__item {
+        background: var(--apple-card);
+        border-radius: var(--border-radius-md);
+        padding: 25px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        border: 1px solid #eee;
+        transition: 0.3s;
+    }
+    .product-wrapper .product__item:hover { transform: translateY(-5px); box-shadow: var(--card-shadow); }
+
+    .product-wrapper .product__item__pic {
+        height: 220px;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        margin-bottom: 15px;
+        border-radius: 10px;
+    }
+
+    .product-wrapper .product__item__text {
+        text-align: center;
+        padding-top: 10px;
+    }
+    .product-wrapper .product__item__text h6 a {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--apple-text-primary) !important;
+        text-decoration: none;
+    }
+    .product-wrapper .product__price {
+        font-size: 16px;
+        color: #d70018 !important; /* Màu đỏ giá Apple VN hay dùng */
+        font-weight: 600;
+        margin-top: 8px;
+    }
+
+    /* Trade In Banner */
+    .trade-in-banner {
+        background-color: var(--apple-bg);
+        margin: 40px 20px;
+        padding: 80px 40px;
+        border-radius: var(--border-radius-lg);
+        text-align: center;
+    }
+
+    /* Footer Text */
+    .apple-footer {
+        padding: 40px 20px;
+        text-align: center;
+        color: var(--apple-text-secondary);
+        font-size: 13px;
+        border-top: 1px solid var(--border-color);
+    }
+</style>
+
+<!-- CATEGORY NAV -->
+<nav class="category-nav">
+    <ul class="category-list">
+        <li><a href="#" class="category-link"><i>💻</i>Mac</a></li>
+        <li><a href="#" class="category-link"><i>📱</i>iPhone</a></li>
+        <li><a href="#" class="category-link"><i>📱</i>iPad</a></li>
+        <li><a href="#" class="category-link"><i>⌚</i>Watch</a></li>
+        <li><a href="#" class="category-link"><i>🎧</i>AirPods</a></li>
+        <li><a href="#" class="category-link"><i>🔌</i>Phụ kiện</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero-container">
+ 
+<!-- BENTO GRID -->
+<section class="bento-section">
+    <div class="bento-grid">
+        <div class="bento-item">
+            <h2>MacBook Air</h2>
+            <p>Mỏng không tưởng. Chip M3 cực nhanh.</p>
+            <div style="margin-top: auto">
+                <a href="#" class="link-apple">Tìm hiểu thêm</a>
+            </div>
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=600" style="width: 80%; margin-top: 20px; border-radius: 10px;" />
+        </div>
+        <div class="bento-item bento-dark">
+            <h2>iPad Pro</h2>
+            <p>Màn hình Ultra Retina XDR đỉnh cao.</p>
+            <div style="margin-top: auto">
+                <a href="#" class="link-apple">Mua ngay</a>
+            </div>
+             <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=600" style="width: 80%; margin-top: 20px; border-radius: 10px;" />
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS (ASP.NET MVC) -->
+<section class="product-wrapper container">
+    <h2 class="section-title">Sản phẩm nổi bật</h2>
+    <div class="row">
+        <!-- ĐÂY LÀ NƠI MVC INJECT DỮ LIỆU -->
+        @Html.Action("ProductHome", "Home")
+    </div>
+</section>
+
+<!-- TRADE IN -->
+<section class="trade-in-banner">
+    <h2>Apple Trade In</h2>
+    <p>Đổi thiết bị cũ lấy điểm tín dụng để mua iPhone mới.</p>
+    <a href="#" class="link-apple">Xem giá trị thiết bị của bạn</a>
+</section>
+
+<!-- BLOGS -->
+<section class="product-wrapper container">
+    <h2 class="section-title">Tin tức công nghệ</h2>
+    <div class="row">
+        @Html.Action("BlogHome", "Home")
+    </div>
+</section>
+
+<footer class="apple-footer">
+    <p>Bản quyền © 2026 Nguyễn Vinh Quang Apple. Bảo lưu mọi quyền.</p>
+</footer>
